@@ -15,7 +15,7 @@ Paint orbs rain down eight lanes. Change your ship to an orb's colour and catch 
 
 All screen grabs are real captures from Fuse running the 128K machine with the OpticOS 128K ROMs.
 
-> **It needs OpticOS 128K, including the extension ROM that provides `SOUND`, `NOISE`, `ENVELOPE` and `SPRITE`.** That extension ROM is currently on the [`say128-remodel`](https://github.com/brixham99/OpticOS/tree/say128-remodel) branch of <https://github.com/brixham99/OpticOS>, not in the v1.1 release. On an older extension ROM the game stops at start-up and explains which ROMs it needs. It will not run on the Sinclair ROMs.
+> **It needs OpticOS 128K v1.2 or later, including the extension ROM that provides `SOUND`, `NOISE`, `ENVELOPE` and `SPRITE`.** Download `opticos.rom` and `opticos128ext.rom` from the [OpticOS v1.2 release](https://github.com/brixham99/OpticOS/releases/tag/v1.2). The v1.1 ROMs do not have these statements: on an older extension ROM the game stops at start-up and explains which ROMs it needs. It will not run on the Sinclair ROMs.
 
 ## Controls
 
@@ -45,7 +45,7 @@ The AY chip plays a title tune with melody, echo and bass, a quiet bass line dur
 
 - **Fuse:** start a 128K machine with the OpticOS ROMs, for example
   `fuse --machine 128 --rom-128-0 opticos.rom --rom-128-1 opticos128ext.rom`,
-  where both ROMs are built from the `say128-remodel` branch. Open `tape/prismrain.tzx` or `tape/prismrain.tap` (Media, Tape, Open), then type `LOAD ""` and press ENTER. With tape traps off, start the tape (F8). The program runs itself after loading, and after a short "Mixing the paints..." pause (the sprites are being built) the title screen appears.
+  where both ROMs are from the [OpticOS v1.2 release](https://github.com/brixham99/OpticOS/releases/tag/v1.2). Open `tape/prismrain.tzx` or `tape/prismrain.tap` (Media, Tape, Open), then type `LOAD ""` and press ENTER. With tape traps off, start the tape (F8). The program runs itself after loading, and after a short "Mixing the paints..." pause (the sprites are being built) the title screen appears.
 - **A 128K Spectrum or clone** running the OpticOS 128K ROMs: load `prismrain.tzx` from your usual storage or tape input, then `LOAD ""`.
 
 The tape holds the program `prismrain`, saved with `SAVE "prismrain" AUTO start`, so it starts automatically.
@@ -63,10 +63,10 @@ No ROM images or snapshots are included.
 
 ## Building
 
-Rebuilding needs Python 3 and a built checkout of OpticOS from the `say128-remodel` branch, for its ROM, symbols and headless rig. The script types the source into OpticBASIC in the rig and records the ROM's own `SAVE`:
+Rebuilding needs Python 3 and a built checkout of OpticOS v1.2 or later, for its ROM, symbols and headless rig. The script types the source into OpticBASIC in the rig and records the ROM's own `SAVE`:
 
 ```
-git clone -b say128-remodel https://github.com/brixham99/OpticOS
+git clone -b v1.2 https://github.com/brixham99/OpticOS
 (cd OpticOS && ./build.sh && make rig)
 export OPTICOS=$PWD/OpticOS
 python3 tools/mktape_prismrain.py      # writes tape/prismrain.tap and tape/prismrain.tzx
