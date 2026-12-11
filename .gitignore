@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+# never commit ROM images or snapshots
+*.rom
+*.ROM
+*.z80
+*.sna
+*.szx
+.DS_Store
